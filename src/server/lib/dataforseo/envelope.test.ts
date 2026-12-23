@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
   assertOk,
+  buildTaskBilling,
   DataforseoChargedTaskError,
   parseTaskItems,
 } from "@/server/lib/dataforseo/envelope";
@@ -15,6 +16,17 @@ describe("parseTaskItems", () => {
     { result: undefined },
   ])("returns [] for a task without items (%o)", (task) => {
     expect(parseTaskItems("x", task, itemSchema)).toEqual([]);
+  });
+});
+
+describe("buildTaskBilling", () => {
+  it("records cost 0 when treg strips the cost field from a relayed task", () => {
+    const task = {
+      status_code: 20000,
+      path: ["v3", "dataforseo_labs", "google", "domain_rank_overview", "live"],
+      result_count: 1,
+    };
+    expect(buildTaskBilling(task)).toEqual({ path: task.path, costUsd: 0 });
   });
 });
 

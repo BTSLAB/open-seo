@@ -53,10 +53,13 @@ export class DataforseoChargedTaskError extends AppError {
 }
 
 // cost / path / result_count arrive from the wire untyped and optional, so
-// this is the one guard that guarantees we can bill a call.
+// this is the one guard that guarantees we can bill a call. `cost` is
+// optional because treg strips it from relayed DataForSEO responses (it
+// bills its own prepaid ledger); a missing cost records as 0 rather than
+// discarding data the caller already paid treg for.
 const billingMetadataSchema = z.object({
   path: z.array(z.string()),
-  cost: z.number(),
+  cost: z.number().optional(),
   result_count: z.number().nullable().optional(),
 });
 
@@ -97,7 +100,7 @@ function tryBuildTaskBilling(task: unknown): DataforseoApiCallCost | null {
   if (!parsed.success) return null;
   return {
     path: parsed.data.path,
-    costUsd: parsed.data.cost,
+    costUsd: parsed.data.cost ?? 0,
   };
 }
 
@@ -108,7 +111,7 @@ export function buildTaskBilling(
   if (!billing) {
     throw new AppError(
       "INTERNAL_ERROR",
-      "DataForSEO task is missing billing metadata (path/cost)",
+      "DataForSEO task is missing billing metadata (path)",
     );
   }
   return billing;
