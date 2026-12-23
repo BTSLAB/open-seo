@@ -7,8 +7,9 @@ import {
   CollapsibleTrigger,
 } from "@/client/components/ui/collapsible";
 import { captureClientEvent } from "@/client/lib/posthog";
+import { docsUrl } from "@/client/lib/docs";
 
-export const AGENT_SETUP_DOCS_URL = "https://openseo.so/docs/agent-setup";
+export const AGENT_SETUP_DOCS_URL = docsUrl("mcp-agent-setup.html");
 
 export const AGENT_SETUP_DESCRIPTION =
   "Copy the setup prompt and paste it into your agent. It configures BTS RankWatch for you.";

@@ -78,7 +78,7 @@ Use the report shape from `get_report_format`: the verdict, "What to do", the mo
    - **Why**: the pattern behind who wins there, and why the opening is real.
 3. **Who is winning**: a table of domain, type, organic footprint, winning themes, and the gap. Label domain types explicitly.
 4. **Gaps and openings**: a table of theme, demand, and who currently owns it, with the moves as `pick` rows, plus a bar chart when a handful of themes carry the demand.
-5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://openseo.so/docs/skills/competitive-landscape` ("OpenSEO Competitive Landscape skill"), then the query set used, and a note calling the read directional when the query set was small.
+5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://vmi3825222.lionfish-banded.ts.net:8444/skills.html#competitive-landscape` ("OpenSEO Competitive Landscape skill"), then the query set used, and a note calling the read directional when the query set was small.
 
 ## Guardrails
 

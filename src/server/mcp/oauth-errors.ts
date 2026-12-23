@@ -6,7 +6,7 @@ const DEAD_GRANT_REASONS = new Set([
   "refresh_token_mismatch",
 ]);
 const REAUTHORIZE_DESCRIPTION =
-  "Your BTS RankWatch sign-in has expired or was revoked. Reconnect BTS RankWatch in your agent and approve the sign-in again: https://openseo.so/docs/agent-setup";
+  "Your BTS RankWatch sign-in has expired or was revoked. Reconnect BTS RankWatch in your agent and approve the sign-in again: https://vmi3825222.lionfish-banded.ts.net:8444/mcp-agent-setup.html";
 
 export function handleOAuthError(error: {
   code: string;

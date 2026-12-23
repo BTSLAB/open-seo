@@ -21,6 +21,7 @@ import { listMcpConnections } from "@/serverFunctions/mcp-connections";
 import type { DashboardSetupStep } from "@/types/schemas/dashboard";
 import { parseResearchTarget } from "@/shared/researchScope";
 import { CopyButton } from "@/client/components/optic";
+import { docsUrl } from "@/client/lib/docs";
 
 const projectPrompt = `Use BTS RankWatch to set up a separate project for each website below. List my existing projects first and reuse matches so you don’t create duplicates. Set the country and language for each site, and ask me about anything missing.
 
@@ -223,7 +224,7 @@ export function DashboardSetupAction({
 
 function getSkillsSetupPrompt(domain: string | null) {
   const site = domain ? ` for ${domain}` : "";
-  return `Check whether I have the BTS RankWatch skills set up in this agent. If not, walk me through installing them using https://openseo.so/docs/skills/setup. Then recommend the single most useful BTS RankWatch skill to try first${site} and show me how to run it.`;
+  return `Check whether I have the BTS RankWatch skills set up in this agent. If not, walk me through installing them using ${docsUrl("skills.html#setup")}. Then recommend the single most useful BTS RankWatch skill to try first${site} and show me how to run it.`;
 }
 
 function DashboardSkillsAction({ domain }: { domain: string | null }) {

@@ -20,10 +20,11 @@ import {
   WorkspacePage,
 } from "@/client/features/settings/optic/layout";
 import { pageHead } from "@/client/lib/pageHead";
+import { docsUrl } from "@/client/lib/docs";
 
-const DOCS_URL = "https://openseo.so/docs/agent-setup";
+const DOCS_URL = docsUrl("mcp-agent-setup.html");
 
-const COACH_DOCS_URL = "https://openseo.so/docs/skills/seo-coach";
+const COACH_DOCS_URL = docsUrl("skills.html#seo-coach");
 const SKILLS = [
   ["seo-coach", "Explains where you stand and picks your next step."],
   [
@@ -248,7 +249,7 @@ function SkillsList() {
         {SKILLS.map(([name, blurb]) => (
           <li key={name}>
             <a
-              href={`https://openseo.so/docs/skills/${name}`}
+              href={docsUrl(`skills.html#${name}`)}
               target="_blank"
               rel="noreferrer"
             >

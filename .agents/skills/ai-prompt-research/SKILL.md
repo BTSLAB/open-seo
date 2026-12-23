@@ -85,7 +85,7 @@ Deliver through the `seo-report` skill, saving with `skill: "ai-prompt-research"
    - **Why**: the observations. Representative prompts, the brand's presence, the cited domains with their source type.
 3. **Prompts worth tracking**: the 10–20 exact prompts, grouped, ready to add.
 4. **All prompt groups**: one table. Group | Example prompt | Prompts | Brand cited or mentioned | Most-cited domains. The openings are the `pick` rows.
-5. **How this report was made**: the fixed skill link line from the report format (URL `https://openseo.so/docs/skills/ai-prompt-research`, text "OpenSEO AI Prompt Research skill"), the keywords researched, the market (US English), the research date, any prompt checked with `explore_prompt`, and a note that OpenSEO generated the questions and checked ChatGPT answers for citations.
+5. **How this report was made**: the fixed skill link line from the report format (URL `https://vmi3825222.lionfish-banded.ts.net:8444/skills.html#ai-prompt-research`, text "OpenSEO AI Prompt Research skill"), the keywords researched, the market (US English), the research date, any prompt checked with `explore_prompt`, and a note that OpenSEO generated the questions and checked ChatGPT answers for citations.
 
 In chat, lead with one shareable line built from the evidence, for example: "ChatGPT's answers about AI meeting notes cite G2 and two Reddit threads, not your site." Then the report link.
 

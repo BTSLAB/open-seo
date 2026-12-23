@@ -186,4 +186,4 @@ export function ExternalTextLink({
 }
 
 export const WHAT_CHANGED_URL =
-  "https://openseo.so/blogs/state-of-rank-tracking-november-2026";
+  "https://vmi3825222.lionfish-banded.ts.net:8444/rank-tracking.html";

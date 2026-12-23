@@ -187,7 +187,7 @@ export function ApiKeySettings() {
           remote agents such as Hermes.{" "}
           <a
             className="o-ws-link"
-            href="https://openseo.so/docs/mcp"
+            href="https://vmi3825222.lionfish-banded.ts.net:8444/mcp-agent-setup.html"
             target="_blank"
             rel="noreferrer"
           >

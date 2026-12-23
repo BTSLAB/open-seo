@@ -76,7 +76,7 @@ Use the report shape from `get_report_format`: the verdict, "What to do", the mo
    - No table. The page's other keywords are rows in the keyword list.
 3. **The keyword list**: one table of every keyword worth keeping, grouped by the page each belongs to: Keyword | Est. searches a month | KD | Page. The lead keywords are the `pick` rows. Leave CPC out unless it decided something. Open with one line saying how to use it: the marked rows are the plan, the rest are for the same pages or for later. Add a bar chart only when it compares demand between the pages.
 4. **Left out**: only when the reader would expect a term that is missing. One line, then a closed `<details>` holding one table: Keyword | Why not.
-5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://openseo.so/docs/skills/keyword-research` ("BTS RankWatch Keyword Research skill"), then which tools returned what. Metrics BTS RankWatch did not return and close-variant volumes that are one bucket go under Not established.
+5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://vmi3825222.lionfish-banded.ts.net:8444/skills.html#keyword-research` ("BTS RankWatch Keyword Research skill"), then which tools returned what. Metrics BTS RankWatch did not return and close-variant volumes that are one bucket go under Not established.
 
 Ask whether to save the chosen keywords, or to run keyword clustering on the list, in chat after the link. The report does not carry questions.
 

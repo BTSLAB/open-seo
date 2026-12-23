@@ -75,7 +75,7 @@ Use the report shape from `get_report_format`: the verdict, "What to do", the mo
    - **Why**: what the head-to-head and the grid show.
 3. **Head to head**: a table of signal, this business, the best competitor, and the gap. Cover categories, reviews (count, recency, owner replies), hours and profile completeness, claimed status, and the listing's website link. The signals the moves fix are the `pick` rows. For a chain, add a snapshot table with one row per location.
 4. **Maps coverage**: the grid drawn as described in "Drawing the grid" below, its four stat blocks, then what it shows: where visibility drops off, in which direction, who wins there, and which move answers it.
-5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://openseo.so/docs/skills/local-seo` ("BTS RankWatch Local SEO skill"), then which tools returned what, plus a note reading each missing grid rank against that point's `resultsCount` rather than calling it invisibility.
+5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://vmi3825222.lionfish-banded.ts.net:8444/skills.html#local-seo` ("BTS RankWatch Local SEO skill"), then which tools returned what, plus a note reading each missing grid rank against that point's `resultsCount` rather than calling it invisibility.
 
 ## Drawing the grid
 

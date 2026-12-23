@@ -106,7 +106,7 @@ export function Notices({
         Run it again after the limit resets, or ask the site owner to allow the{" "}
         <a
           className="o-link"
-          href="https://openseo.so/docs/crawler"
+          href="https://vmi3825222.lionfish-banded.ts.net:8444/site-audit.html#the-crawler"
           target="_blank"
           rel="noreferrer"
         >

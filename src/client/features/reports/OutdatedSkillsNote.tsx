@@ -14,7 +14,7 @@ export function OutdatedSkillsNote() {
       </span>
       <a
         className="o-btn o-btn-quiet o-sm"
-        href="https://openseo.so/docs/agent-setup#update-your-skills"
+        href="https://vmi3825222.lionfish-banded.ts.net:8444/mcp-agent-setup.html#update-your-skills"
         target="_blank"
         rel="noreferrer"
       >

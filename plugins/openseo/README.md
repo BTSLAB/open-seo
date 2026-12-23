@@ -51,7 +51,7 @@ You need an OpenSEO account. The plugin package is free and open source. Hosted 
 ## Links
 
 - [OpenSEO](https://openseo.so)
-- [MCP documentation](https://openseo.so/docs/mcp)
+- [MCP documentation](https://vmi3825222.lionfish-banded.ts.net:8444/mcp-agent-setup.html)
 - [Privacy policy](https://openseo.so/privacy)
 - [Terms](https://openseo.so/terms-and-conditions)
 - [Support](https://openseo.so/support)
