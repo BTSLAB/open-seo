@@ -207,7 +207,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(poppyRes.status).toBe(200);
     expect(await poppyRes.json()).toMatchObject({
       protocol_version: "1.0",
-      organization: { name: "OpenSEO", domain: "app.openseo.so" },
+      organization: { name: "BTS RankWatch", domain: "app.openseo.so" },
       apis: [{ type: "mcp", url: MCP_RESOURCE }],
     });
     expect(await domainPrmRes.json()).toMatchObject({

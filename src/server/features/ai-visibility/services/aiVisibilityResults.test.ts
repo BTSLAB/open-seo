@@ -25,7 +25,7 @@ vi.mock("@/db", () => ({ db: testDb.db }));
 vi.mock("@/db/runBatch", () => ({ runBatch: testDb.runBatch }));
 
 const projectId = "project";
-const own = { name: "OpenSEO", domain: "openseo.so", own: true };
+const own = { name: "BTS RankWatch", domain: "openseo.so", own: true };
 const rival = { name: "Ahrefs", domain: "ahrefs.com", own: false };
 type Answer = {
   branded?: boolean;
@@ -120,8 +120,8 @@ beforeEach(() => testDb.seedProject());
 describe("AI visibility results", () => {
   it("rates brands over answered collections only; empty and failed ones are coverage", async () => {
     await seedRun("baseline", [
-      { markdown: "OpenSEO and Ahrefs", mentioned: ["OpenSEO", "Ahrefs"] },
-      { markdown: "Ahrefs", mentioned: ["Ahrefs"], cited: ["OpenSEO"] },
+      { markdown: "BTS RankWatch and Ahrefs", mentioned: ["BTS RankWatch", "Ahrefs"] },
+      { markdown: "Ahrefs", mentioned: ["Ahrefs"], cited: ["BTS RankWatch"] },
       { markdown: null },
       { failed: "UPSTREAM_UNAVAILABLE" },
     ]);
@@ -190,9 +190,9 @@ describe("AI visibility results", () => {
   it("matches the open answer and its citations across more than 100 observations", async () => {
     const runId = await seedRun("baseline", [
       {
-        markdown: "OpenSEO",
+        markdown: "BTS RankWatch",
         sources: ["https://openseo.so/", "https://example.com/"],
-        mentioned: ["OpenSEO"],
+        mentioned: ["BTS RankWatch"],
       },
       { markdown: null },
       ...Array.from({ length: 99 }, () => ({ markdown: "x" })),
@@ -223,7 +223,7 @@ describe("AI visibility results", () => {
   it("finds competitor gaps: a competitor appears where the brand is neither named nor cited", async () => {
     await seedRun("baseline", [
       { markdown: "Ahrefs", mentioned: ["Ahrefs"] },
-      { markdown: "Ahrefs, OpenSEO", mentioned: ["Ahrefs", "OpenSEO"] },
+      { markdown: "Ahrefs, BTS RankWatch", mentioned: ["Ahrefs", "BTS RankWatch"] },
       { markdown: "Something else" },
     ]);
     const results = await loadAiResults({
@@ -263,13 +263,13 @@ describe("AI visibility results", () => {
 
   it("works out where each mentioned brand appears in the open answer", async () => {
     const runId = await seedRun("baseline", [
-      { markdown: "Use **OpenSEO**.", mentioned: ["OpenSEO"] },
+      { markdown: "Use **BTS RankWatch**.", mentioned: ["BTS RankWatch"] },
     ]);
     const answer = await loadAiAnswer({
       projectId,
       observationId: `${runId}:prompt-0`,
     });
-    expect(answer.answerText).toBe("Use OpenSEO.");
+    expect(answer.answerText).toBe("Use BTS RankWatch.");
     expect(answer.mentions).toEqual([
       { domain: "openseo.so", spans: [{ start: 4, end: 11 }] },
     ]);
@@ -279,7 +279,7 @@ describe("AI visibility results", () => {
 describe("AI visibility trend reads", () => {
   it("reads each answer's own-brand result and whether it was answered", async () => {
     const runId = await seedRun("baseline", [
-      { markdown: "OpenSEO", mentioned: ["OpenSEO"], cited: ["Ahrefs"] },
+      { markdown: "BTS RankWatch", mentioned: ["BTS RankWatch"], cited: ["Ahrefs"] },
       { markdown: null },
     ]);
     expect(await getTrendObservations([runId])).toMatchObject([
@@ -300,7 +300,7 @@ describe("AI visibility export", () => {
     await seedRun("baseline", [answer], "2026-09-01T12:00:00.000Z");
     await seedRun("scheduled", [answer], "2026-09-03T12:00:00.000Z");
     await seedRun("manual", [
-      { ...answer, mentioned: ["Ahrefs", "OpenSEO"], sources: [url, url] },
+      { ...answer, mentioned: ["Ahrefs", "BTS RankWatch"], sources: [url, url] },
       { ...answer, branded: true },
       { ...answer, markdown: null },
     ]);
@@ -333,7 +333,7 @@ describe("AI visibility export", () => {
 
   it("returns an absolute download link, so it opens outside the app", async () => {
     await seedRun("baseline", [
-      { markdown: "OpenSEO", mentioned: ["OpenSEO"] },
+      { markdown: "BTS RankWatch", mentioned: ["BTS RankWatch"] },
     ]);
     const { url } = await exportAiData(
       {
@@ -352,8 +352,8 @@ describe("AI visibility export", () => {
   it("writes each answer with its own mentions and citations", async () => {
     await seedRun("baseline", [
       {
-        markdown: "OpenSEO",
-        mentioned: ["OpenSEO"],
+        markdown: "BTS RankWatch",
+        mentioned: ["BTS RankWatch"],
         sources: ["https://openseo.so/pricing"],
       },
       {
@@ -369,7 +369,7 @@ describe("AI visibility export", () => {
     const csv = r2Put.mock.calls[0]?.[1];
     expect(csv?.split("\r\n").slice(1)).toEqual([
       expect.stringContaining(
-        '"Question 0?","chatgpt","completed","","OpenSEO","https://openseo.so/pricing","OpenSEO"',
+        '"Question 0?","chatgpt","completed","","BTS RankWatch","https://openseo.so/pricing","BTS RankWatch"',
       ),
       expect.stringContaining(
         '"Question 1?","chatgpt","completed","","Ahrefs","https://ahrefs.com/blog","Ahrefs"',

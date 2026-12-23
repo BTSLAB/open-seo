@@ -199,7 +199,7 @@ function MobileTopBar({ ready }: { ready: boolean }) {
         <SidebarSimpleIcon aria-hidden />
       </button>
       <Link to="/" className="ml-1 font-semibold text-foreground">
-        OpenSEO
+        BTS RankWatch
       </Link>
       {ready && isMobile && (
         <div className="ml-auto">

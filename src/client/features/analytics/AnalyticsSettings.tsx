@@ -391,7 +391,7 @@ function ConnectDialog({
 
 function disconnectNotice(provider: AnalyticsProvider, sources: Sources) {
   const next = sources.connected.find((s) => s.provider !== provider);
-  const stops = `OpenSEO stops reading ${ANALYTICS_PROVIDERS[provider].name} for this project.`;
+  const stops = `BTS RankWatch stops reading ${ANALYTICS_PROVIDERS[provider].name} for this project.`;
   if (sources.active !== provider) return stops;
   return next
     ? `${stops} ${ANALYTICS_PROVIDERS[next.provider].name} becomes the active provider.`

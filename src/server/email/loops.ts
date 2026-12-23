@@ -175,7 +175,7 @@ export async function sendHostedVerificationEmail({
     email,
     transactionalId: config.verificationTemplateId,
     dataVariables: {
-      appName: "OpenSEO",
+      appName: "BTS RankWatch",
       confirmationUrl,
     },
   });
@@ -203,7 +203,7 @@ export async function sendHostedInvitationEmail({
     email,
     transactionalId: templateId,
     dataVariables: {
-      appName: "OpenSEO",
+      appName: "BTS RankWatch",
       inviteUrl,
       organizationName,
       inviterName,
@@ -225,7 +225,7 @@ export async function sendHostedPasswordResetEmail({
     email,
     transactionalId: config.passwordResetTemplateId,
     dataVariables: {
-      appName: "OpenSEO",
+      appName: "BTS RankWatch",
       resetUrl,
     },
   });

@@ -90,7 +90,7 @@
   --card-foreground: oklch(20% 0 0);
   --popover: oklch(100% 0 0);
   --popover-foreground: oklch(20% 0 0);
-  --primary: oklch(50% 0.12 262);
+  --primary: oklch(52% 0.15 152);
   --primary-foreground: oklch(100% 0 0);
   --secondary: oklch(97% 0 0);
   --secondary-foreground: oklch(20% 0 0);
@@ -107,20 +107,20 @@
   --info-foreground: oklch(100% 0 0);
   --border: oklch(92% 0 0);
   --input: oklch(82% 0 0);
-  --ring: oklch(50% 0.12 262);
-  --chart-1: oklch(57.5% 0.163 255.5);
+  --ring: oklch(52% 0.15 152);
+  --chart-1: oklch(62% 0.17 152);
   --chart-2: oklch(67.1% 0.175 40.6);
   --chart-3: oklch(66.9% 0.141 162.1);
   --chart-4: oklch(76.4% 0.161 75.1);
   --chart-5: oklch(71.6% 0.141 357.4);
   --sidebar: oklch(91% 0 0);
   --sidebar-foreground: oklch(20% 0 0);
-  --sidebar-primary: oklch(50% 0.12 262);
+  --sidebar-primary: oklch(52% 0.15 152);
   --sidebar-primary-foreground: oklch(100% 0 0);
   --sidebar-accent: oklch(20% 0 0 / 8%);
   --sidebar-accent-foreground: oklch(20% 0 0);
   --sidebar-border: oklch(86% 0 0);
-  --sidebar-ring: oklch(50% 0.12 262);
+  --sidebar-ring: oklch(52% 0.15 152);
 }
 
 [data-theme="openseo-dark"] {
@@ -131,8 +131,8 @@
   --card-foreground: oklch(92% 0 0);
   --popover: oklch(25% 0 0);
   --popover-foreground: oklch(92% 0 0);
-  --primary: oklch(66% 0.12 262);
-  --primary-foreground: oklch(100% 0 0);
+  --primary: oklch(82% 0.2 152);
+  --primary-foreground: oklch(15% 0 0);
   --secondary: oklch(28% 0 0);
   --secondary-foreground: oklch(92% 0 0);
   --muted: oklch(18% 0 0);
@@ -148,20 +148,20 @@
   --info-foreground: oklch(100% 0 0);
   --border: oklch(30% 0 0);
   --input: oklch(40% 0 0);
-  --ring: oklch(66% 0.12 262);
-  --chart-1: oklch(62.2% 0.161 255.1);
+  --ring: oklch(82% 0.2 152);
+  --chart-1: oklch(78% 0.19 152);
   --chart-2: oklch(62.2% 0.173 40.1);
   --chart-3: oklch(62.1% 0.128 163.1);
   --chart-4: oklch(67% 0.143 73.2);
   --chart-5: oklch(62.2% 0.171 0.8);
   --sidebar: oklch(24% 0 0);
   --sidebar-foreground: oklch(92% 0 0);
-  --sidebar-primary: oklch(66% 0.12 262);
-  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-primary: oklch(82% 0.2 152);
+  --sidebar-primary-foreground: oklch(15% 0 0);
   --sidebar-accent: oklch(100% 0 0 / 8%);
   --sidebar-accent-foreground: oklch(92% 0 0);
   --sidebar-border: oklch(31% 0 0);
-  --sidebar-ring: oklch(66% 0.12 262);
+  --sidebar-ring: oklch(82% 0.2 152);
 }
 
 :root {
@@ -301,7 +301,7 @@ html[data-theme="openseo-dark"] {
   --trend-tooltip-shadow: oklch(0% 0 0 / 0.35);
 }
 
-/* OpenSEO wordmark: both shades sit in the DOM and switch purely on
+/* BTS RankWatch wordmark: both shades sit in the DOM and switch purely on
    data-theme (set in <head> before paint), so toggling themes never flashes. */
 .o-wordmark {
   display: inline-block;

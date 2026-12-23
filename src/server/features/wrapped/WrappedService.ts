@@ -128,7 +128,7 @@ function squash(text: string) {
 }
 
 /** Whether a query names the project, by its name or its domain's first
- *  label, ignoring spaces and punctuation: "open seo github" for OpenSEO. */
+ *  label, ignoring spaces and punctuation: "open seo github" for BTS RankWatch. */
 function isBranded(query: string, project: WrappedProject) {
   const names = [project.name, project.domain?.split(".")[0] ?? ""]
     .map(squash)

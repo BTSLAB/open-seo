@@ -84,7 +84,7 @@ function StripeProjectsLoginPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Sign in to OpenSEO"
+        title="Sign in to BTS RankWatch"
         helperText={`You opened this from Stripe Projects. You'll be signed in as ${account.email}.`}
       >
         <Btn

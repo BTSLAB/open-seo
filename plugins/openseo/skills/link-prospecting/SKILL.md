@@ -3,11 +3,11 @@ name: link-prospecting
 description: Find link prospects, discover contact paths, and draft outreach from SERPs and backlink signals.
 ---
 
-# OpenSEO Link Prospecting
+# BTS RankWatch Link Prospecting
 
 ## Goal
 
-Find realistic pages, sites, and authors that might reference the user's page, product, study, guide, or tool. Use OpenSEO for prospect discovery, then its web research tools (`search_web`, `scrape_page`, `map_website`) for contact discovery.
+Find realistic pages, sites, and authors that might reference the user's page, product, study, guide, or tool. Use BTS RankWatch for prospect discovery, then its web research tools (`search_web`, `scrape_page`, `map_website`) for contact discovery.
 
 ## Required inputs
 
@@ -30,7 +30,7 @@ The project-context tools are free and shared with the app and other agents.
 
 Deliver through the `seo-report` skill, saving with `skill: "link-prospecting"`. If that skill is not available, say so and stop before writing HTML.
 
-## OpenSEO MCP tools
+## BTS RankWatch MCP tools
 
 - `get_serp_results`: find ranking articles, listicles, resource pages, comparisons, and topical publishers.
 - `get_backlinks_overview`: inspect competitor domain or page backlink/referring-domain patterns.
@@ -41,7 +41,7 @@ Deliver through the `seo-report` skill, saving with `skill: "link-prospecting"`.
 
 ## Contact discovery tools
 
-After OpenSEO identifies good prospects, find public contact paths with OpenSEO's web research tools:
+After BTS RankWatch identifies good prospects, find public contact paths with BTS RankWatch's web research tools:
 
 - `map_website` with `search` set to "contact, about, team, write for us" lists the prospect site's likely contact pages in one call.
 - `scrape_page` reads one of those pages, or the prospect page's author byline, as Markdown with its schema types. Pass `query` ("author, contact email, editor") to get only the relevant excerpts.
@@ -113,7 +113,7 @@ Use the report shape from `get_report_format`: the verdict, "What to do", the mo
    - **Why**: the evidence that these pages link to things like this.
 3. **Outreach drafts**: the message text for each angle, under an `h3` naming it. One line above them: personalize the first sentence for each page before sending.
 4. **Prospects**: one table: Prospect page | Site | Angle | Contact path | Priority. The first batch to send are the `pick` rows. A direct competitor or a likely paid placement says so in its Priority cell.
-5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://openseo.so/docs/skills/link-prospecting` ("OpenSEO Link Prospecting skill"), then which tools returned prospects, which came from `search_web` or `scrape_page`, and which page found each contact detail. Contact paths not found go under Not established.
+5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://openseo.so/docs/skills/link-prospecting` ("BTS RankWatch Link Prospecting skill"), then which tools returned prospects, which came from `search_web` or `scrape_page`, and which page found each contact detail. Contact paths not found go under Not established.
 
 ## Guardrails
 

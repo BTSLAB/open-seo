@@ -183,7 +183,7 @@ function SignInPage() {
             ) : (
               // Mirrors sign-up's "Already have an account? Sign in".
               <span>
-                New to OpenSEO?{" "}
+                New to BTS RankWatch?{" "}
                 <Link
                   to="/sign-up"
                   search={{ ...getSignInSearch(redirectTo), ...signupSource }}

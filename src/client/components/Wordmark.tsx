@@ -31,13 +31,13 @@ export const wordmarkPreloadLinks = [
 ];
 
 /**
- * The OpenSEO wordmark in both shades, switched in CSS by `data-theme`.
+ * The BTS RankWatch wordmark in both shades, switched in CSS by `data-theme`.
  * Rendering both keeps the other shade loaded so switching themes never flashes
  * the wrong one, and matches both preload links above.
  */
 export function Wordmark({
   className,
-  alt = "OpenSEO",
+  alt = "BTS RankWatch",
 }: {
   className?: string;
   alt?: string;

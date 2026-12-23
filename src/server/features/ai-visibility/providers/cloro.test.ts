@@ -47,9 +47,9 @@ it("asks ChatGPT without forcing search and keeps only cited sources", async () 
       {
         success: true,
         result: {
-          markdown: "Try OpenSEO [1](https://openseo.so/)",
+          markdown: "Try BTS RankWatch [1](https://openseo.so/)",
           sources: [
-            { url: "https://openseo.so/?utm_source=chatgpt", label: "OpenSEO" },
+            { url: "https://openseo.so/?utm_source=chatgpt", label: "BTS RankWatch" },
             { url: "https://other.example/", footnote: true },
           ],
         },
@@ -74,7 +74,7 @@ it("asks ChatGPT without forcing search and keeps only cited sources", async () 
       status: "fulfilled",
       value: {
         answer: {
-          citations: [{ url: "https://openseo.so/", title: "OpenSEO" }],
+          citations: [{ url: "https://openseo.so/", title: "BTS RankWatch" }],
         },
       },
     },
@@ -91,7 +91,7 @@ it("keeps a Google page without an overview when a sibling AI Mode call times ou
     .mockResolvedValueOnce(
       Response.json({
         success: true,
-        result: { knowledgeGraph: { title: "OpenSEO" } },
+        result: { knowledgeGraph: { title: "BTS RankWatch" } },
       }),
     )
     .mockRejectedValueOnce(new DOMException("Timed out", "TimeoutError"));
@@ -141,7 +141,7 @@ it("keeps AI Mode shopping titles and stores in the answer", async () => {
 });
 
 it("backs off only the answer refused for concurrency on its original hold", async () => {
-  const success = { success: true, result: { text: "OpenSEO" } };
+  const success = { success: true, result: { text: "BTS RankWatch" } };
   request
     .mockResolvedValueOnce(Response.json(success))
     .mockResolvedValueOnce(
@@ -238,7 +238,7 @@ it.each([0, undefined])(
         Response.json({
           task: { id: "receipt", status: "COMPLETED" },
           credits: { creditsToCharge: 4, creditsCharged },
-          response: { text: "OpenSEO" },
+          response: { text: "BTS RankWatch" },
         }),
       );
     const selected = { ...market, provider: "cloro" } as const;
@@ -259,7 +259,7 @@ it.each([0, undefined])(
     const answer = await readCloroAnswer(batch.pending[0]);
     expect(answer).toMatchObject({
       status: "completed",
-      answer: { answerMarkdown: "OpenSEO" },
+      answer: { answerMarkdown: "BTS RankWatch" },
       costUsd: 0,
     });
     expect(request.mock.calls[1][1]?.method).toBe("GET");
@@ -391,7 +391,7 @@ it.each([
           Response.json({
             task: { id: "b", status: "COMPLETED" },
             credits: { creditsToCharge: 4 },
-            response: { text: "OpenSEO" },
+            response: { text: "BTS RankWatch" },
           }),
         );
         const answer = await readCloroAnswer(second.pending[0]);

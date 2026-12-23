@@ -252,7 +252,7 @@ export function AgentWelcome({
                 Set your SEO goal for <span>{site}</span>
               </h2>
               <p>
-                OpenSEO Agent will suggest what to do next to rank higher on
+                BTS RankWatch Agent will suggest what to do next to rank higher on
                 Google and get cited in AI answers.
               </p>
             </header>

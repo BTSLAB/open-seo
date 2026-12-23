@@ -348,7 +348,7 @@ describe("cloro SERP metering", () => {
   });
 
   it("covers a late first result that splits retries into 49 tasks and one", () => {
-    // 60 OpenSEO credits for 50 tasks, 59 and 2 for the retries, 2 for URLs.
+    // 60 BTS RankWatch credits for 50 tasks, 59 and 2 for the retries, 2 for URLs.
     expect(estimateCloroRankCheckCredits(50, "desktop", 10).costCredits).toBe(
       123,
     );

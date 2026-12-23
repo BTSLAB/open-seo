@@ -16,7 +16,7 @@ export const whoamiTool = {
   config: {
     title: "Who am I",
     description:
-      "Show the connected OpenSEO account, server mode, token scopes, and remaining credits. Use it when the user asks to check their account, connection, or credit balance. Sets up billing on a new hosted account's first call. Uses no credits.",
+      "Show the connected BTS RankWatch account, server mode, token scopes, and remaining credits. Use it when the user asks to check their account, connection, or credit balance. Sets up billing on a new hosted account's first call. Uses no credits.",
     inputSchema: {} as Record<string, never>,
     outputSchema: z.looseObject({
       userEmail: z.string(),

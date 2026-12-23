@@ -130,7 +130,7 @@ describe("researchAiPrompts", () => {
     start.mockResolvedValue(undefined);
     getTracker.mockResolvedValue({
       brands: [
-        { own: true, name: "OpenSEO", domain: "openseo.so", aliases: [] },
+        { own: true, name: "BTS RankWatch", domain: "openseo.so", aliases: [] },
       ],
       prompts: [{ text: "Is Moz a good SEO tool?", archived: false }],
     });
@@ -143,7 +143,7 @@ describe("researchAiPrompts", () => {
           data: {
             status: "completed",
             result: {
-              markdown: "OpenSEO.",
+              markdown: "BTS RankWatch.",
               sources: task.prompt.startsWith("Is Moz")
                 ? [{ url: "https://www.openseo.so/a" }]
                 : [],
@@ -278,7 +278,7 @@ describe("researchAiPrompts", () => {
     for (let i = 0; i < 3; i++)
       await setCached(`prompt-research-answer:${id}:${i}`, {
         question: `Which tool supports workflow ${i}?`,
-        answer: "OpenSEO",
+        answer: "BTS RankWatch",
         sources: [
           { domain: "openseo.so", url: "https://openseo.so", title: null },
         ],
@@ -356,7 +356,7 @@ describe("researchAiPrompts", () => {
         answers: [
           {
             question: "Which seo tool is free?",
-            answer: "OpenSEO",
+            answer: "BTS RankWatch",
             sources: [
               { url: "https://openseo.so", domain: "openseo.so", title: null },
             ],

@@ -110,7 +110,7 @@ export function Notices({
           target="_blank"
           rel="noreferrer"
         >
-          OpenSEO-Audit crawler
+          BTS RankWatch-Audit crawler
         </a>
         .
       </Notice>,

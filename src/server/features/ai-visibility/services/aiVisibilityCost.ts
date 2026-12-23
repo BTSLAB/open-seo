@@ -200,7 +200,7 @@ export async function estimateCost(
         ? "Credits include the service markup. Provider charges apply even if an answer never arrives."
         : scheduledPercent > 0 || live === "cloro"
           ? "Cloro estimates use Enterprise rates. Your plan may differ."
-          : "Self-hosted: cost estimates your own DataForSEO account charges. OpenSEO credits are not used.",
+          : "Self-hosted: cost estimates your own DataForSEO account charges. BTS RankWatch credits are not used.",
       `One fresh answer per prompt and engine. The ${scheduleInterval} estimate assumes ${checksPerMonth} ${checksPerMonth === 1 ? "check" : "checks"} per month.`,
       ...(liveEngines.length
         ? [

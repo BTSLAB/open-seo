@@ -18,7 +18,7 @@ export enum FeatureFlag {
   PauseScheduledLocalChecks = "pause-scheduled-local-checks",
   PauseScheduledSiteAudits = "pause-scheduled-site-audits",
   // Shows "Continue with ChatGPT" on the sign-in and sign-up pages. Off until
-  // OpenAI approves the OpenSEO app: before that, OpenAI turns away everyone
+  // OpenAI approves the BTS RankWatch app: before that, OpenAI turns away everyone
   // but the app's developers. Delete the flag once the button is on for good.
   ChatGptSignIn = "chatgpt-sign-in",
   // Shows SEO Wrapped: its pages, the one-time invitation, and the Search

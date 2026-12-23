@@ -175,7 +175,7 @@ export interface AiPromptResearchResult {
   /** Most relevant questions first. */
   prompts: AiResearchedPrompt[];
 }
-/** Preserve fractional cents on provider and OpenSEO quotes. */
+/** Preserve fractional cents on provider and BTS RankWatch quotes. */
 export function aiMoney(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",

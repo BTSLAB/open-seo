@@ -312,7 +312,7 @@ describe("scrape_page options (site readers, screenshots, JSON extraction)", () 
         url: "https://www.reddit.com/r/seo/comments/abc/test",
         parsed: {
           success: true,
-          data: { title: "Best SEO tools", comments: [{ body: "OpenSEO" }] },
+          data: { title: "Best SEO tools", comments: [{ body: "BTS RankWatch" }] },
         },
       }),
     );

@@ -189,7 +189,7 @@ function ChatGptLogo() {
   );
 }
 
-/** The OpenSEO mark and name, the same on every page outside the app. */
+/** The BTS RankWatch mark and name, the same on every page outside the app. */
 export function BrandLockup() {
   return (
     <div className="o-brand">

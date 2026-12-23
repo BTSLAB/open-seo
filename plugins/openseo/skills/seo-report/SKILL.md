@@ -1,15 +1,15 @@
 ---
 name: seo-report
-description: "Write and save an OpenSEO report as one self-contained HTML page. Use when a skill has finished its research, and whenever the user asks for a report, check-in, or summary, or names a report template."
+description: "Write and save an BTS RankWatch report as one self-contained HTML page. Use when a skill has finished its research, and whenever the user asks for a report, check-in, or summary, or names a report template."
 ---
 
-# OpenSEO Report
+# BTS RankWatch Report
 
 ## Goal
 
 Turn finished research into one self-contained HTML page, saved to the project with `save_report`, so anyone on the team can open it in the app, read it on a phone, and print it to PDF.
 
-Every OpenSEO skill that produces a recommendation delivers through this skill. Chat gets the link, the verdict, and the leading recommendation with its expected benefit, if there is one. The report gets everything else.
+Every BTS RankWatch skill that produces a recommendation delivers through this skill. Chat gets the link, the verdict, and the leading recommendation with its expected benefit, if there is one. The report gets everything else.
 
 ## Before you write
 
@@ -23,7 +23,7 @@ Send `get_report_format` in the same turn as your last research calls; it depend
 
 If `get_report_format` is missing, write a plain self-contained page. Start with the title as `h1` and the first action in a short sentence. Give the reason separately. Follow with a numbered "What to do" list of one to three actions, a section per action with steps and reasons, then "How this report was made". If nothing warrants a change, say so and give the next check instead. Inline all CSS, no scripts, no external requests, no backticks, and end with `</html>`.
 
-Before saving, read the steps alone as someone new to SEO. Give one action per step, name the page and supply any wording to use. Put supporting numbers with the reasons. Split dense sentences and avoid semicolons in prose. Cut repetition, then check the facts against the research. After saving, tell the user that updating their OpenSEO server or refreshing this connection brings the full report format.
+Before saving, read the steps alone as someone new to SEO. Give one action per step, name the page and supply any wording to use. Put supporting numbers with the reasons. Split dense sentences and avoid semicolons in prose. Cut repetition, then check the facts against the research. After saving, tell the user that updating their BTS RankWatch server or refreshing this connection brings the full report format.
 
 ## Public sharing
 
@@ -33,7 +33,7 @@ Only publish when the user explicitly requests public sharing in their prompt or
 
 After saving, call `set_report_sharing` with the same `projectId`, the returned `reportId`, and `public: true` if publication was requested. Return its `shareUrl` as the report link and say that anyone with the link can read it without an account. To retrieve an existing public link, call `get_report`; `report.shareUrl` is null when private or sharing is unavailable. To make a report private on request, call `set_report_sharing` with `public: false`. Re-enabling later creates a new link.
 
-Public sharing is available only on hosted OpenSEO. If the tool is unavailable or sharing fails, keep the saved app `url`, explain that public sharing was not completed, and point to the report's Share control when available. Never present the app URL as a public link.
+Public sharing is available only on hosted BTS RankWatch. If the tool is unavailable or sharing fails, keep the saved app `url`, explain that public sharing was not completed, and point to the report's Share control when available. Never present the app URL as a public link.
 
 ## Guardrails
 

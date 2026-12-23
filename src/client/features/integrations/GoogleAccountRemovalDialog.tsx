@@ -68,7 +68,7 @@ export function GoogleAccountRemovalDialog({
       title="Remove Google account?"
       description={
         <>
-          This removes the account’s {name} connection from OpenSEO. You can
+          This removes the account’s {name} connection from BTS RankWatch. You can
           reconnect it anytime.
         </>
       }

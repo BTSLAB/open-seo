@@ -72,7 +72,7 @@ it("keeps Cloro citations, skips concurrency retries and settles confirmed spend
         {
           success: true,
           result: {
-            markdown: "Try OpenSEO",
+            markdown: "Try BTS RankWatch",
             sources: [{ url: "https://openseo.so/" }],
           },
         },
@@ -134,7 +134,7 @@ it("reports a polling deadline separately from a failed batch", async () => {
       data: {
         status: "completed",
         result: {
-          markdown: "OpenSEO.",
+          markdown: "BTS RankWatch.",
           sources: [{ url: "https://openseo.so/" }],
         },
       },
@@ -217,7 +217,7 @@ it("shows early citations while all five groups are working and keeps the final 
     data: {
       status: "completed",
       result: {
-        markdown: "OpenSEO.",
+        markdown: "BTS RankWatch.",
         sources: [{ url: "https://openseo.so/a" }],
       },
     },
@@ -232,7 +232,7 @@ it("shows early citations while all five groups are working and keeps the final 
           ...cited,
           data: {
             status: "completed",
-            result: { markdown: "OpenSEO.", sources: [] },
+            result: { markdown: "BTS RankWatch.", sources: [] },
           },
         };
       if (questions.slice(1, 4).includes(task.prompt))

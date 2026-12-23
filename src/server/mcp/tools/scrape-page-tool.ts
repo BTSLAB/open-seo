@@ -173,7 +173,7 @@ export const scrapePageTool = {
   name: "scrape_page",
   config: {
     title: "Read a public web page",
-    description: `Read one public HTTP or HTTPS page for SEO research. OpenSEO sends the URL, extraction options and your organization ID to an external web service. Use a public URL without credentials or access tokens. Returns Markdown, query highlights, rendered HTML, a screenshot, structured JSON or parser results. When HTML is available, it includes SEO tags, headings and counts of words, links and images. Follows google.com/goto links from get_serp_results. Use crawl_website for several pages or run_site_audit for site-wide issues. Costs ~${quote.scrape} credits including a parser or screenshot, ~${quote.scrapeWithQuery} with query, ~${quote.scrapeWithJson} with jsonSchema or ~${quote.scrapeWithQueryAndJson} with both. ${UNTRUSTED}`,
+    description: `Read one public HTTP or HTTPS page for SEO research. BTS RankWatch sends the URL, extraction options and your organization ID to an external web service. Use a public URL without credentials or access tokens. Returns Markdown, query highlights, rendered HTML, a screenshot, structured JSON or parser results. When HTML is available, it includes SEO tags, headings and counts of words, links and images. Follows google.com/goto links from get_serp_results. Use crawl_website for several pages or run_site_audit for site-wide issues. Costs ~${quote.scrape} credits including a parser or screenshot, ~${quote.scrapeWithQuery} with query, ~${quote.scrapeWithJson} with jsonSchema or ~${quote.scrapeWithQueryAndJson} with both. ${UNTRUSTED}`,
     inputSchema: scrapePageInput,
     outputSchema: scrapePageOutput,
     annotations: paidAnnotations,

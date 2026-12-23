@@ -84,7 +84,7 @@ export function mapApiKeyProviderError(
         `${name} is temporarily unavailable.`,
       );
     }
-    // Any other status means OpenSEO sent a request the provider refused: a
+    // Any other status means BTS RankWatch sent a request the provider refused: a
     // bug here.
     throw error;
   }

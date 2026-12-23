@@ -254,7 +254,7 @@ function PlanBanner({ chatGptVisit }: { chatGptVisit: boolean }) {
     return (
       <AppBanner variant="warning">
         {agentWarning ?? "You’re running low on credits."} {creditsActionLink}{" "}
-        to keep using OpenSEO.
+        to keep using BTS RankWatch.
       </AppBanner>
     );
   }
@@ -262,7 +262,7 @@ function PlanBanner({ chatGptVisit }: { chatGptVisit: boolean }) {
   if (isFreePlan) {
     return (
       <AppBanner variant="info">
-        We hope you&rsquo;re enjoying OpenSEO!{" "}
+        We hope you&rsquo;re enjoying BTS RankWatch!{" "}
         <Link
           to={SUBSCRIBE_ROUTE}
           search={{ upgrade: true }}

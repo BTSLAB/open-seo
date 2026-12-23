@@ -45,7 +45,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
-        title: "OpenSEO",
+        title: "BTS RankWatch",
       },
       {
         charSet: "utf-8",

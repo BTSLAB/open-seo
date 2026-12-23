@@ -10,7 +10,7 @@ export const CLOUDFLARE_RENDER_TIMEOUT_MS = 20_000;
 const CLOUDFLARE_USD_PER_BROWSER_HOUR = 0.09;
 const CLOUDFLARE_USD_PER_ATTEMPT =
   (CLOUDFLARE_RENDER_TIMEOUT_MS / 3_600_000) * CLOUDFLARE_USD_PER_BROWSER_HOUR;
-// What one Context.dev credit costs OpenSEO (the Pro plan's included rate).
+// What one Context.dev credit costs BTS RankWatch (the Pro plan's included rate).
 // One scrape is one credit.
 export const CONTEXT_USD_PER_CREDIT = 0.0009;
 

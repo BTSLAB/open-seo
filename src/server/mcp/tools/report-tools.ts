@@ -64,7 +64,7 @@ const metaLine = (
 // its skills). The line is for the person, who is the only one who can update
 // the skills, so it comes first and is written to be passed on as is.
 const OUT_OF_DATE_SKILLS_NOTICE =
-  'Start your reply to the user with this line, as written: "Your installed OpenSEO skills are out of date, so this report used an older format. Update them: https://openseo.so/docs/agent-setup#update-your-skills"';
+  'Start your reply to the user with this line, as written: "Your installed BTS RankWatch skills are out of date, so this report used an older format. Update them: https://openseo.so/docs/agent-setup#update-your-skills"';
 
 // ---------------------------------------------------------------- save_report
 

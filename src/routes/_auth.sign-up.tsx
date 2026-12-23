@@ -155,7 +155,7 @@ function SignUpPage() {
         const result = await authClient.signUp.email({
           ...(isHostedMode &&
             Object.keys(signupSource).length > 0 && { signupSource }),
-          name: email.split("@")[0] || "OpenSEO User",
+          name: email.split("@")[0] || "BTS RankWatch User",
           email,
           password: value.password,
           callbackURL: verificationCallbackURL.toString(),

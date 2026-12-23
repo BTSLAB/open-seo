@@ -305,8 +305,8 @@ function SubscribePage() {
               : isUpgradeFlow
                 ? "Upgrade your plan"
                 : firstName
-                  ? `Welcome to OpenSEO, ${firstName}!`
-                  : "Welcome to OpenSEO!"}
+                  ? `Welcome to BTS RankWatch, ${firstName}!`
+                  : "Welcome to BTS RankWatch!"}
           </h1>
           <p>
             SEO on your terms. All your SEO tools in one place at a fair price.

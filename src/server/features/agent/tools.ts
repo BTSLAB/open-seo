@@ -113,7 +113,7 @@ export function createAgentTools(
   const tools: ToolSet = {
     search_tools: toolSearch(),
     load_skill: tool({
-      description: "Load an OpenSEO skill by name before doing its workflow.",
+      description: "Load an BTS RankWatch skill by name before doing its workflow.",
       inputSchema: z.object({
         name: z.enum(skills.map((skill) => skill.name)),
       }),

@@ -14,7 +14,7 @@ export class AnalyticsApiError extends Error {
 
 export class AnalyticsMalformedResponseError extends Error {
   constructor(providerName: string) {
-    super(`${providerName} returned a response OpenSEO couldn't read.`);
+    super(`${providerName} returned a response BTS RankWatch couldn't read.`);
     this.name = "AnalyticsMalformedResponseError";
   }
 }
@@ -25,16 +25,16 @@ export class AnalyticsMalformedResponseError extends Error {
  */
 export class SelfHostedUnavailableError extends Error {
   constructor(providerName: string) {
-    super(`This OpenSEO install can connect ${providerName} Cloud only.`);
+    super(`This BTS RankWatch install can connect ${providerName} Cloud only.`);
     this.name = "SelfHostedUnavailableError";
   }
 }
 
-/** A self-hosted address OpenSEO refuses to call (private, reserved or not https). */
+/** A self-hosted address BTS RankWatch refuses to call (private, reserved or not https). */
 export class SelfHostedAddressRejectedError extends Error {
   constructor(providerName: string) {
     super(
-      `OpenSEO can't reach that ${providerName} address. Use the public https address of your ${providerName} instance.`,
+      `BTS RankWatch can't reach that ${providerName} address. Use the public https address of your ${providerName} instance.`,
     );
     this.name = "SelfHostedAddressRejectedError";
   }

@@ -322,7 +322,7 @@ describe("company, people, styleguide, and web answer tools", () => {
     mocks.contextFetch.mockResolvedValue(
       contextResponse({
         partial: false,
-        json_content: { tools: [{ name: "OpenSEO", price: "$10/mo" }] },
+        json_content: { tools: [{ name: "BTS RankWatch", price: "$10/mo" }] },
         sources: ["https://openseo.so/pricing"],
         key_metadata: { credits_consumed: 10 },
       }),
@@ -331,7 +331,7 @@ describe("company, people, styleguide, and web answer tools", () => {
     const result = await researchWebTool.handler(
       {
         projectId: "project_1",
-        task: "Compare OpenSEO pricing",
+        task: "Compare BTS RankWatch pricing",
         jsonFormat: { tools: [{ name: "", price: "" }] },
         sources: ["openseo.so"],
       },
@@ -345,14 +345,14 @@ describe("company, people, styleguide, and web answer tools", () => {
       }),
     );
     expect(sentBody()).toMatchObject({
-      task: "Compare OpenSEO pricing",
+      task: "Compare BTS RankWatch pricing",
       mode: "fast",
       json_format: { tools: [{ name: "", price: "" }] },
       controls: { sources: ["openseo.so"] },
       tags: ["org_123"],
     });
     expect(result.structuredContent).toMatchObject({
-      answer: { tools: [{ name: "OpenSEO", price: "$10/mo" }] },
+      answer: { tools: [{ name: "BTS RankWatch", price: "$10/mo" }] },
       sources: ["https://openseo.so/pricing"],
     });
   });

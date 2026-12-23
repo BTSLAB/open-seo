@@ -117,7 +117,7 @@ export function DashboardPage({
   const gscConnected = activation.gsc.connected;
   const analyticsProvider = activation.analytics.provider;
   const agentConnected = isAgentConnected(activation);
-  // An agent is connected, but no one in the organization has used OpenSEO
+  // An agent is connected, but no one in the organization has used BTS RankWatch
   // from one yet.
   const agentNeverUsed =
     activation.mcp.authorizedAt !== null &&

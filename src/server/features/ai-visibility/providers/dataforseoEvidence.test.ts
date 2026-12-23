@@ -7,7 +7,7 @@ describe("DataForSEO answer evidence", () => {
       {
         datetime: "2026-09-30 18:41:09 +00:00",
         markdown:
-          "- **OpenSEO** is open source. [openseo.so](https://openseo.so/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
+          "- **BTS RankWatch** is open source. [openseo.so](https://openseo.so/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
         sources: [
           {
             url: "https://openseo.so/blog?utm_source=chatgpt.com",
@@ -20,7 +20,7 @@ describe("DataForSEO answer evidence", () => {
       "chatgpt",
     );
     expect(result).toMatchObject({
-      answerText: "OpenSEO is open source.  See SerpBear on GitHub.",
+      answerText: "BTS RankWatch is open source.  See SerpBear on GitHub.",
       citations: [
         {
           url: "https://openseo.so/blog",
@@ -42,8 +42,8 @@ describe("DataForSEO answer evidence", () => {
       "chatgpt",
     );
     expect(result).toMatchObject({
-      answerMarkdown: "OpenSEO",
-      citations: [{ title: "OpenSEO" }],
+      answerMarkdown: "BTS RankWatch",
+      citations: [{ title: "BTS RankWatch" }],
     });
   });
 

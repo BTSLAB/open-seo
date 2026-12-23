@@ -11,7 +11,7 @@ import type { ApiKeyAnalyticsProvider } from "@/shared/analytics";
 /**
  * API-key analytics providers through the Every App gateway
  * (AUTH_MODE=everyapp): the gateway holds one key per provider for every app
- * and puts it on each call, so OpenSEO stores none. Each provider's gateway
+ * and puts it on each call, so BTS RankWatch stores none. Each provider's gateway
  * capability has the provider's own id (`posthog`, `umami`), declared in
  * everyapp.config.ts.
  */
@@ -25,7 +25,7 @@ async function gatewayEnv(): Promise<object> {
   return (await getWorkersEnv()) ?? {};
 }
 
-/** Whether the gateway holds a key for `provider` OpenSEO may use. Never calls the provider. */
+/** Whether the gateway holds a key for `provider` BTS RankWatch may use. Never calls the provider. */
 export async function gatewayAnalyticsReady(
   provider: ApiKeyAnalyticsProvider,
 ): Promise<boolean> {

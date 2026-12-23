@@ -17,7 +17,7 @@ export const CONVERSIONS_DEFINITION =
 
 export const ORGANIC_FILTER = ["is", "visit:channel", ["Organic Search"]];
 
-/** Plausible's metric names, and what OpenSEO calls them in a report. */
+/** Plausible's metric names, and what BTS RankWatch calls them in a report. */
 const METRIC_NAMES: Record<string, string> = {
   visitors: "visitors",
   visits: "visits",
@@ -45,7 +45,7 @@ export function metricName(metric: string): string {
   return name;
 }
 
-/** A Plausible row with OpenSEO's dimension and metric names. */
+/** A Plausible row with BTS RankWatch's dimension and metric names. */
 export function reportRow(
   row: PlausibleRow,
   dimensions: Record<string, string>,

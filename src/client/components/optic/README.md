@@ -1,4 +1,4 @@
-# Optic: OpenSEO's interface
+# Optic: BTS RankWatch's interface
 
 Optic is the glass finish the whole app now wears, plus the components and
 rules that make pages feel like one product. Keyword Research

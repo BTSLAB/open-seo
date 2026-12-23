@@ -47,7 +47,7 @@ function OpenrouterApiKeyHelpPage() {
       title="Set up your OpenRouter API key"
       intro={
         <>
-          Set <code>OPENROUTER_API_KEY</code> to let OpenSEO research your
+          Set <code>OPENROUTER_API_KEY</code> to let BTS RankWatch research your
           website and suggest prompts for AI visibility. Other features work
           without it.
         </>
@@ -71,7 +71,7 @@ function OpenrouterApiKeyHelpPage() {
               </li>
             </ul>
           </li>
-          <li>Restart OpenSEO.</li>
+          <li>Restart BTS RankWatch.</li>
         </>
       }
       everyAppSteps={
@@ -83,7 +83,7 @@ function OpenrouterApiKeyHelpPage() {
             the key:
             <CommandBlock command="pnpm everyapp secret set OPENROUTER_API_KEY" />
           </li>
-          <li>Reload OpenSEO.</li>
+          <li>Reload BTS RankWatch.</li>
         </>
       }
       dashboardPasteStep="Paste your OpenRouter API key and save."

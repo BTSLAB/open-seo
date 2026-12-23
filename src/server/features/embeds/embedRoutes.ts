@@ -11,7 +11,7 @@ import {
 } from "@/shared/embeds";
 import { embedReads } from "./embedReads";
 
-const DEAD_LINK_BODY = "This OpenSEO embed link isn't active.";
+const DEAD_LINK_BODY = "This BTS RankWatch embed link isn't active.";
 
 /**
  * Framable by any site: the page and its data are read-only, so there is no

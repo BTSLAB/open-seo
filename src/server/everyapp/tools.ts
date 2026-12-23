@@ -20,14 +20,14 @@ import {
   type ToolSchema,
 } from "@/server/mcp/catalog";
 
-// OpenSEO's MCP tools, served by the Every App gateway: its one MCP
+// BTS RankWatch's MCP tools, served by the Every App gateway: its one MCP
 // connector lists them as `openseo_<tool>` beside every other app's, and this
 // app's own host serves them under their names. The gateway signs in the
 // person, applies the connection's read-only or read-write choice, and calls
-// a tool here with a verified identity; OpenSEO never speaks MCP for it.
+// a tool here with a verified identity; BTS RankWatch never speaks MCP for it.
 
 const INSTRUCTIONS =
-  "OpenSEO's research tools call DataForSEO, which bills this organization's DataForSEO account per request through the gateway. Start with list_projects: most tools take a projectId. Ask before planned batches of more than a few hundred keywords or pages.";
+  "BTS RankWatch's research tools call DataForSEO, which bills this organization's DataForSEO account per request through the gateway. Start with list_projects: most tools take a projectId. Ask before planned batches of more than a few hundred keywords or pages.";
 
 function toolContext(user: EveryAppUser, request: Request) {
   return resolveEveryAppUserContext(user).then((context): ToolContext => ({
@@ -87,7 +87,7 @@ function everyAppTool<Input extends ToolSchema, Output extends ToolSchema>(
           );
         });
       } catch (error) {
-        // What OpenSEO's MCP server shows an agent; anything else stays a
+        // What BTS RankWatch's MCP server shows an agent; anything else stays a
         // masked internal error with a reference.
         const appError = asAppError(error);
         if (appError) throw new ToolError(appError.message);

@@ -12,14 +12,14 @@ import { optionalMetaOutputSchema } from "@/server/mcp/output-schemas";
 // a run, it sits far back in the context when the page is written, and an old
 // copy then copies its own local template instead.
 export const REPORT_FORMAT_POINTER =
-  "When you start writing a report, call get_report_format and build the page from its answer: it replaces the format, starter template and CSS in older OpenSEO skill files.";
+  "When you start writing a report, call get_report_format and build the page from its answer: it replaces the format, starter template and CSS in older BTS RankWatch skill files.";
 
 export const getReportFormatTool = {
   name: "get_report_format",
   config: {
     title: "Get report format",
     description:
-      "Get the current OpenSEO report format: the page's shape (verdict, plan, moves, data), the writing rules, the title rules, and the starter HTML page to copy. Call it once before writing a report for save_report. It replaces any report format, starter template or writing rules in an OpenSEO skill file, which may be out of date. Uses no credits.",
+      "Get the current BTS RankWatch report format: the page's shape (verdict, plan, moves, data), the writing rules, the title rules, and the starter HTML page to copy. Call it once before writing a report for save_report. It replaces any report format, starter template or writing rules in an BTS RankWatch skill file, which may be out of date. Uses no credits.",
     inputSchema: {} as Record<string, never>,
     outputSchema: z.looseObject({
       format: z.string(),

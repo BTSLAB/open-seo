@@ -42,8 +42,8 @@ vi.mock("@/server/mcp/server", () => ({
   createOpenSeoMcpServer: (props?: unknown) => {
     selfHostedAuthMocks.createOpenSeoMcpServer(props);
     return new McpServer({
-      name: "OpenSEO MCP",
-      title: "OpenSEO",
+      name: "BTS RankWatch MCP",
+      title: "BTS RankWatch",
       version: "0.0.11",
       description: "SEO research tools for AI agents",
       websiteUrl: "https://openseo.so",

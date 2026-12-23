@@ -45,7 +45,7 @@ export async function requireKeyConnection(
   if (!TIME_ZONE_PATTERN.test(connection.timeZone)) {
     throw new AnalyticsReportError(
       AnalyticsErrorCode.MalformedResponse,
-      `${name} reported a time zone OpenSEO can't use.`,
+      `${name} reported a time zone BTS RankWatch can't use.`,
     );
   }
   return connection;

@@ -328,12 +328,12 @@ function createProvider(appFetch: AppFetch, resource: string) {
     resourceMetadata: {
       resource,
       scopes_supported: [MCP_SCOPE],
-      resource_name: "OpenSEO MCP",
+      resource_name: "BTS RankWatch MCP",
     },
     tokenExchangeCallback: ({ props, requestedScope }) => {
       if (isRetiredGrant(props)) {
         throw new OAuthError("invalid_grant", {
-          description: "Sign in and reconnect OpenSEO",
+          description: "Sign in and reconnect BTS RankWatch",
         });
       }
       if (!requestedScope.includes(MCP_SCOPE)) {

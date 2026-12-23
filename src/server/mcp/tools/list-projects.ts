@@ -37,7 +37,7 @@ export const listProjectsTool = {
   config: {
     title: "List projects",
     description:
-      "List the user's projects with their id, name, domain, and default market. Use it whenever another OpenSEO tool needs a projectId: pass the project's id. When you know the website, pass domain: a workspace can hold hundreds of projects. Tools fall back to the project's default market when a call omits location or language. Uses no credits. When there is no project yet, use create_project.",
+      "List the user's projects with their id, name, domain, and default market. Use it whenever another BTS RankWatch tool needs a projectId: pass the project's id. When you know the website, pass domain: a workspace can hold hundreds of projects. Tools fall back to the project's default market when a call omits location or language. Uses no credits. When there is no project yet, use create_project.",
     inputSchema,
     outputSchema: z.looseObject({
       projects: z.array(

@@ -174,7 +174,7 @@ export const completeAiResearchSetupTool = defineAiTool({
   openWorld: true,
   path: "research",
   description:
-    "Set up Prompt Research keywords for a project that has a saved website. Returns keywords, status, and review. Research uses OpenSEO credits: it sends project context to an external model and reads websites or searches for competitors when needed. An existing tracker, a running setup, or a setup awaiting review is returned without restarting research, and saved context and keywords are reused. When no tracker exists, saving the setup also creates three topics with five prompts each and turns on weekly paid AI checks, first due about a week later; no answer check starts immediately. For status=running, call again after about 20 seconds. For status=review, review the proposed setup with the user, then save it through save_project_website_setup, preserving saved competitors when review.preserveCompetitors=true. To change keywords that are already saved, use update_ai_research_keywords.",
+    "Set up Prompt Research keywords for a project that has a saved website. Returns keywords, status, and review. Research uses BTS RankWatch credits: it sends project context to an external model and reads websites or searches for competitors when needed. An existing tracker, a running setup, or a setup awaiting review is returned without restarting research, and saved context and keywords are reused. When no tracker exists, saving the setup also creates three topics with five prompts each and turns on weekly paid AI checks, first due about a week later; no answer check starts immediately. For status=running, call again after about 20 seconds. For status=review, review the proposed setup with the user, then save it through save_project_website_setup, preserving saved competitors when review.preserveCompetitors=true. To change keywords that are already saved, use update_ai_research_keywords.",
   execute: (s, a, b) => s.startResearchSetup(a, b),
   summarize: (d) =>
     d.status === "ready"
@@ -197,7 +197,7 @@ export const researchAiVisibilityPromptsTool = defineAiTool({
   openWorld: true,
   path: "research",
   description:
-    "Generate up to 20 US English prompts for a topic using project context and check them in ChatGPT. Returns prompts with cited sources, brand mentions, domain citations and tracking status, most relevant first. These are generated examples, with no measured demand. Uses credits for generation and up to 20 live checks. Research stops after one minute. While running, prompts include answers so far. Repeat with poll=true in 15 seconds for the updated list. Complete results cached for 24 hours, partial results for 15 minutes. Requires a paid plan on hosted OpenSEO. Save picks with source prompt_research through save_ai_visibility_tracker.",
+    "Generate up to 20 US English prompts for a topic using project context and check them in ChatGPT. Returns prompts with cited sources, brand mentions, domain citations and tracking status, most relevant first. These are generated examples, with no measured demand. Uses credits for generation and up to 20 live checks. Research stops after one minute. While running, prompts include answers so far. Repeat with poll=true in 15 seconds for the updated list. Complete results cached for 24 hours, partial results for 15 minutes. Requires a paid plan on hosted BTS RankWatch. Save picks with source prompt_research through save_ai_visibility_tracker.",
   execute: (s, a, b) => s.researchPrompts(a, b),
   summarize: (d) =>
     d.running
@@ -273,7 +273,7 @@ export const estimateAiVisibilityCostTool = defineAiTool({
     "Estimate AI visibility costs without spending credits. Pass patch for proposed settings or promptIds for a subset. costUsd and monthlyCostUsd use the highest eligible scheduled price per check and per month. If enabling or changing a schedule starts a live check immediately, baselineCostUsd prices that extra check. For a one-off check, pass runNowCostUsd to run_ai_visibility_check as maxCostUsd.",
   execute: (s, a) => s.estimateCost(a),
   summarize: (d) =>
-    `${d.observations} answers. Up to ${aiMoney(d.costUsd)} (${d.costCredits} OpenSEO credits) per scheduled check. Estimated monthly cost is ${aiMoney(d.monthlyCostUsd)} for ${d.checksPerMonth} ${d.scheduleInterval} ${d.checksPerMonth === 1 ? "check" : "checks"}. ${aiMoney(d.runNowCostUsd)} (${d.runNowCostCredits} OpenSEO credits) to run now.${d.baselineCostUsd != null ? ` Enabling or changing the schedule also runs a live check now for ${aiMoney(d.baselineCostUsd)}.` : ""}${d.warnings.length ? ` ${d.warnings.join(" ")}` : ""}`,
+    `${d.observations} answers. Up to ${aiMoney(d.costUsd)} (${d.costCredits} BTS RankWatch credits) per scheduled check. Estimated monthly cost is ${aiMoney(d.monthlyCostUsd)} for ${d.checksPerMonth} ${d.scheduleInterval} ${d.checksPerMonth === 1 ? "check" : "checks"}. ${aiMoney(d.runNowCostUsd)} (${d.runNowCostCredits} BTS RankWatch credits) to run now.${d.baselineCostUsd != null ? ` Enabling or changing the schedule also runs a live check now for ${aiMoney(d.baselineCostUsd)}.` : ""}${d.warnings.length ? ` ${d.warnings.join(" ")}` : ""}`,
 });
 export const setAiVisibilityScheduleTool = defineAiTool({
   name: "set_ai_visibility_schedule",
