@@ -18,7 +18,11 @@ const ERROR_CODES = [
   "CRAWL_TARGET_BLOCKED",
   "BACKLINKS_BILLING_ISSUE",
   "AI_SEARCH_BILLING_ISSUE",
+  "AI_PROVIDER_BILLING_ISSUE",
   "AI_VISIBILITY_ERROR",
+  // Provider rejected the key/subscription (e.g. Ollama past due): the
+  // owner fixes billing, nothing in the app to capture.
+  "AI_PROVIDER_BILLING_ISSUE",
   "DATAFORSEO_AUTH_FAILED",
   "RATE_LIMITED",
   "UPSTREAM_UNAVAILABLE",

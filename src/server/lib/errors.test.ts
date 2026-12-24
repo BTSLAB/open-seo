@@ -20,6 +20,14 @@ describe("toClientError", () => {
       message: "AUTH_CONFIG_MISSING",
     },
     {
+      label: "names a provider billing rejection (Ollama past due)",
+      error: Object.assign(new Error("subscription payment is past due"), {
+        name: "AI_APICallError",
+        statusCode: 403,
+      }),
+      message: "AI_PROVIDER_BILLING_ISSUE",
+    },
+    {
       label: "names Cloudflare's subrequest limit",
       error: new Error("Too many subrequests by single Worker invocation."),
       message: "SUBREQUEST_LIMIT",

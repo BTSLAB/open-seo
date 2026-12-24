@@ -18,6 +18,15 @@ export function asAppError(error: unknown): AppError | null {
   }
   // Cloudflare's own error when a Worker invocation or a workflow run has
   // spent its subrequest budget.
+  // AI provider rejected the request (401/403: bad key or past-due
+  // subscription). Surface plainly instead of a generic internal error.
+  if (
+    error instanceof Error &&
+    error.name === "AI_APICallError" &&
+    "statusCode" in error &&
+    (error.statusCode === 401 || error.statusCode === 403)
+  )
+    return new AppError("AI_PROVIDER_BILLING_ISSUE", error.message);
   if (error instanceof Error && error.message.includes("Too many subrequests"))
     return new AppError("SUBREQUEST_LIMIT", error.message);
   return null;
