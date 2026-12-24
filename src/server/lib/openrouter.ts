@@ -17,6 +17,9 @@ import {
 } from "@/server/lib/runtime-env";
 
 const GPT_LUNA = "~openai/gpt-luna-latest";
+// BTS dual-LLM standard: Ollama Cloud primary, OpenRouter fallback.
+const OLLAMA_DEFAULT_BASE_URL = "https://ollama.com/v1";
+const OLLAMA_DEFAULT_MODEL = "glm-5.3-flash";
 const DEEPSEEK_FLASH = "deepseek/deepseek-v4.1-flash-1214";
 
 // The gateway holds the key. Its binding handles this URL without resolving
@@ -49,34 +52,101 @@ export async function getOpenRouterProvider() {
   });
 }
 
+async function getOllamaModel() {
+  if (await isHostedServerAuthMode()) return null;
+  const apiKey = await getOptionalEnvValue("OLLAMA_API_KEY");
+  if (!apiKey) return null;
+  const provider = createOpenRouter({
+    apiKey,
+    baseURL:
+      (await getOptionalEnvValue("OLLAMA_BASE_URL")) ??
+      OLLAMA_DEFAULT_BASE_URL,
+  });
+  const model =
+    (await getOptionalEnvValue("OLLAMA_MODEL")) ?? OLLAMA_DEFAULT_MODEL;
+  return provider.chat(model);
+}
+
+function isProviderFailure(error: unknown) {
+  if (APICallError.isInstance(error))
+    return error.statusCode === 429 || (error.statusCode ?? 0) >= 500;
+  // Network aborts/resets surface as TypeError/AbortError, not APICallError.
+  return error instanceof TypeError || error instanceof DOMException;
+}
+
+// Retry only a request the primary rejected, never a stream already started.
+function withOpenRouterFallback(
+  primary: LanguageModelV4,
+  fallback: LanguageModelV4 | null,
+) {
+  if (!fallback) return primary;
+  return wrapLanguageModel({
+    model: primary,
+    middleware: {
+      specificationVersion: "v4",
+      async wrapGenerate({ doGenerate, params }) {
+        try {
+          return await doGenerate();
+        } catch (error) {
+          if (!isProviderFailure(error)) throw error;
+          console.warn("Ollama failed, falling back to OpenRouter");
+          return fallback.doGenerate(params);
+        }
+      },
+      async wrapStream({ doStream, params }) {
+        try {
+          return await doStream();
+        } catch (error) {
+          if (!isProviderFailure(error)) throw error;
+          console.warn("Ollama failed, falling back to OpenRouter");
+          return fallback.doStream(params);
+        }
+      },
+    },
+  });
+}
+
 export async function getAgentModel() {
   const provider = await getOpenRouterProvider();
-  if (!provider) return null;
-  const configured =
-    (await getOptionalEnvValue("AGENT_MODEL")) ??
-    (await getOptionalEnvValue("OPENROUTER_MODEL"));
   const settings = { usage: { include: true } };
-  if (configured) return provider.chat(configured, settings);
-  return defaultModel(provider, settings);
+  let openRouterModel: LanguageModelV4 | null = null;
+  if (provider) {
+    const configured =
+      (await getOptionalEnvValue("AGENT_MODEL")) ??
+      (await getOptionalEnvValue("OPENROUTER_MODEL"));
+    openRouterModel = configured
+      ? provider.chat(configured, settings)
+      : await defaultModel(provider, settings);
+  }
+  const ollama = await getOllamaModel();
+  if (ollama) return withOpenRouterFallback(ollama, openRouterModel);
+  return openRouterModel;
 }
 
 export async function getResearchModel(
   reasoningEffort: "high" | "low",
 ): Promise<LanguageModelV4> {
   const openrouter = await getOpenRouterProvider();
-  if (!openrouter) {
+  let openRouterModel: LanguageModelV4 | null = null;
+  if (openrouter) {
+    const configured = await getOptionalEnvValue("OPENROUTER_MODEL");
+    // Include usage so hosted billing can settle the actual cost of each response.
+    const settings = {
+      usage: { include: true },
+      extraBody: { reasoning: { effort: reasoningEffort } },
+    };
+    openRouterModel = configured
+      ? openrouter(configured, settings)
+      : await defaultModel(openrouter, settings);
+  }
+  const ollama = await getOllamaModel();
+  if (ollama) return withOpenRouterFallback(ollama, openRouterModel);
+  if (!openRouterModel) {
     throw new Error(
-      "Missing required environment variable: OPENROUTER_API_KEY",
+      "Missing required environment variable: OLLAMA_API_KEY or OPENROUTER_API_KEY",
     );
   }
-  const configured = await getOptionalEnvValue("OPENROUTER_MODEL");
-  // Include usage so hosted billing can settle the actual cost of each response.
-  const settings = {
-    usage: { include: true },
-    extraBody: { reasoning: { effort: reasoningEffort } },
-  };
-  if (configured) return openrouter(configured, settings);
-  return defaultModel(openrouter, settings);
+  return openRouterModel;
 }
 
 async function defaultModel(

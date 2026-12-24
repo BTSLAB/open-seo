@@ -9,11 +9,11 @@ import {
   requireOpenRouterCostUsd,
 } from "./openrouter";
 
+const env: Record<string, string> = { OPENROUTER_API_KEY: "test" };
 vi.mock("@/server/lib/runtime-env", () => ({
   isHostedServerAuthMode: vi.fn(),
   isEveryAppServerAuthMode: async () => false,
-  getOptionalEnvValue: async (name: string) =>
-    name === "OPENROUTER_API_KEY" ? "test" : undefined,
+  getOptionalEnvValue: async (name: string) => env[name],
   getRequiredEnvValue: vi.fn(async () => "test"),
 }));
 
@@ -26,6 +26,7 @@ afterEach(() => {
 
 beforeEach(() => {
   vi.mocked(isHostedServerAuthMode).mockResolvedValue(false);
+  delete env.OLLAMA_API_KEY;
 });
 
 it("defaults agent chat and suggested questions to the latest GPT Luna", async () => {
@@ -129,4 +130,26 @@ it("reconciles a cancelled hosted stream against its own generation", async () =
   );
   vi.stubGlobal("fetch", request);
   await expect(interruptedGenerationCost("gen-123")).resolves.toBe(0.002);
+});
+
+it("falls back to OpenRouter when Ollama rate-limits, cost-free answer kept", async () => {
+  env.OLLAMA_API_KEY = "test";
+  const models: string[] = [];
+  vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
+    const { model } = z.object({ model: z.string() }).parse(JSON.parse(init.body));
+    models.push(model);
+    if (String(url).includes("ollama.com"))
+      return Response.json({ error: { message: "rate limited" } }, { status: 429 });
+    return Response.json({
+      model,
+      choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "Fallback answer" } }],
+      usage: { prompt_tokens: 10, completion_tokens: 3, total_tokens: 13 },
+    });
+  });
+  const model = await getAgentModel();
+  if (!model) throw new Error("Missing agent model");
+  const result = await generateText({ model, prompt: "Hi", maxRetries: 0 });
+  expect(result.text).toBe("Fallback answer");
+  expect(models).toEqual(["glm-5.3-flash", "~openai/gpt-luna-latest"]);
+  await expect(requireOpenRouterCostUsd(result.providerMetadata)).resolves.toBe(0);
 });
