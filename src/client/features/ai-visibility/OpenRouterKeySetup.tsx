@@ -17,16 +17,16 @@ export function OpenRouterKeySetup({
           <span className="o-ic o-warn">
             <KeyIcon aria-hidden />
           </span>
-          <h3 id="openrouter-key-title">Add an OpenRouter API key</h3>
+          <h3 id="openrouter-key-title">Add an AI provider API key</h3>
           <p>
-            AI visibility uses OpenRouter to research your brand and suggest the
+            AI visibility uses an AI provider (Ollama Cloud or OpenRouter) to research your brand and suggest the
             prompts worth tracking, so you don&apos;t have to write them
             yourself. The tracking results, what ChatGPT and other AI engines
             actually answer, come from your DataForSEO account.
           </p>
           <p>
-            Create a key on OpenRouter, set it as{" "}
-            <code>OPENROUTER_API_KEY</code>, restart BTS RankWatch, then confirm here.
+            Create a key with Ollama Cloud or OpenRouter, set it as{" "}
+            <code>OLLAMA_API_KEY</code> or <code>OPENROUTER_API_KEY</code>, restart BTS RankWatch, then confirm here.
             The{" "}
             <Link to="/help/openrouter-api-key">
               OpenRouter API key setup guide

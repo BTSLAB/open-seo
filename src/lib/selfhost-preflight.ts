@@ -278,19 +278,19 @@ function checkOptionalFeatures(env: EnvRecord, items: PreflightItem[]): void {
           message:
             "OpenRouter comes from the Every App gateway. An admin sets it with `pnpm everyapp secret set OPENROUTER_API_KEY`.",
         }
-      : get(env, "OPENROUTER_API_KEY")
+      : get(env, "OLLAMA_API_KEY") || get(env, "OPENROUTER_API_KEY")
         ? {
             key: "ai",
             name: "AI features",
             level: "ok",
-            message: "OPENROUTER_API_KEY set",
+            message: "AI provider key set (Ollama and/or OpenRouter)",
           }
         : {
             key: "ai",
             name: "AI features",
             level: "info",
             message:
-              "OPENROUTER_API_KEY not set (optional). Website research and AI prompt suggestions are unavailable.",
+              "No AI provider key set (optional). Set OLLAMA_API_KEY and/or OPENROUTER_API_KEY; without one, chat, website research, and AI prompt suggestions are unavailable.",
           },
   );
 

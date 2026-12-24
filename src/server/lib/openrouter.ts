@@ -67,9 +67,22 @@ async function getOllamaModel() {
   return provider.chat(model);
 }
 
+/** Either key configured = AI features available (Ollama primary). */
+export async function hasAiProvider(): Promise<boolean> {
+  if (await getOllamaModel()) return true;
+  return (await getOpenRouterProvider()) !== null;
+}
+
 function isProviderFailure(error: unknown) {
   if (APICallError.isInstance(error))
-    return error.statusCode === 429 || (error.statusCode ?? 0) >= 500;
+    // 401/403: primary key invalid or subscription past due — fallback
+    // still answers instead of hard-failing the turn.
+    return (
+      error.statusCode === 401 ||
+      error.statusCode === 403 ||
+      error.statusCode === 429 ||
+      (error.statusCode ?? 0) >= 500
+    );
   // Network aborts/resets surface as TypeError/AbortError, not APICallError.
   return error instanceof TypeError || error instanceof DOMException;
 }

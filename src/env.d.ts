@@ -172,6 +172,10 @@ declare namespace Cloudflare {
     // Optional OpenRouter model slug override (defaults in openrouter.ts).
     OPENROUTER_MODEL?: string;
     AGENT_MODEL?: string;
+    // Ollama Cloud primary LLM (BTS dual-router); OpenRouter is fallback.
+    OLLAMA_API_KEY?: string;
+    OLLAMA_BASE_URL?: string;
+    OLLAMA_MODEL?: string;
   }
 }
 

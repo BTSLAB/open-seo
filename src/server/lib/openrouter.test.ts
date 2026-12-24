@@ -5,6 +5,7 @@ import { isHostedServerAuthMode } from "@/server/lib/runtime-env";
 import {
   getAgentModel,
   getResearchModel,
+  hasAiProvider,
   interruptedGenerationCost,
   requireOpenRouterCostUsd,
 } from "./openrouter";
@@ -152,4 +153,41 @@ it("falls back to OpenRouter when Ollama rate-limits, cost-free answer kept", as
   expect(result.text).toBe("Fallback answer");
   expect(models).toEqual(["glm-5.3-flash", "~openai/gpt-luna-latest"]);
   await expect(requireOpenRouterCostUsd(result.providerMetadata)).resolves.toBe(0);
+});
+
+it("counts Ollama-only configuration as an AI provider", async () => {
+  const openRouter = env.OPENROUTER_API_KEY;
+  delete env.OPENROUTER_API_KEY;
+  env.OLLAMA_API_KEY = "test";
+  try {
+    await expect(hasAiProvider()).resolves.toBe(true);
+    expect(await getAgentModel()).not.toBeNull();
+  } finally {
+    env.OPENROUTER_API_KEY = openRouter;
+  }
+});
+
+it("falls back to OpenRouter when Ollama billing is past due (403)", async () => {
+  env.OLLAMA_API_KEY = "test";
+  vi.stubGlobal("fetch", async (url: string) => {
+    if (String(url).includes("ollama.com"))
+      return Response.json(
+        { error: { message: "your subscription payment is past due" } },
+        { status: 403 },
+      );
+    return Response.json({
+      choices: [
+        {
+          index: 0,
+          finish_reason: "stop",
+          message: { role: "assistant", content: "Fallback answer" },
+        },
+      ],
+      usage: { prompt_tokens: 10, completion_tokens: 3, total_tokens: 13 },
+    });
+  });
+  const model = await getAgentModel();
+  if (!model) throw new Error("Missing agent model");
+  const result = await generateText({ model, prompt: "Hi", maxRetries: 0 });
+  expect(result.text).toBe("Fallback answer");
 });
